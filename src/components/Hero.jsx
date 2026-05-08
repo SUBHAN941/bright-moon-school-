@@ -101,6 +101,7 @@ function Hero() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    number: "",
     grade: "",
     message: "",
   });
@@ -140,7 +141,8 @@ function Hero() {
         });
 
         setShowModal(false);
-        setFormData({ name: "", email: "", grade: "", message: "" });
+        setFormData({ name: "", email: "", grade: "",  number: "",
+ message: "" });
       })
       .catch(() => {
         Swal.fire({
@@ -597,6 +599,8 @@ function Hero() {
               <form onSubmit={handleSubmit} className="relative space-y-3.5">
                 {[
                   { name: "name", placeholder: "Full Name", type: "text" },
+                    { name: "number", placeholder: "Phone Number", type: "tel" },
+
                   { name: "email", placeholder: "Email Address", type: "email" },
                   { name: "grade", placeholder: "Grade/Class", type: "text" },
                 ].map((field) => (
